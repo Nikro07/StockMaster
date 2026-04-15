@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockMaster</title>
+<link rel="stylesheet" href="SMCSS.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2 class="logo">||| StockMaster</h2>
+        <nav>
+            <a href="#">Stock</a>
+            <a href="#">Suppliers</a>
+            <a href="orderpage.html">Orders</a>            
+             <a href="#">Reports</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <section class="input-section">
+            <h2>Input Data</h2>
+            <input type="text" id="itemName" placeholder="Item Name">
+            <input type="number" id="itemStock" placeholder="Stock Quantity">
+            <input type="number" id="stockLimit" placeholder="Stock Limit">
+            <button onclick="addItem()">Add Item</button>
+        </section>
+
+        <section class="table-section">
+            <h2>Inventory</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Stock</th>
+                        <th>Limit</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryTable"></tbody>
+            </table>
+        </section>
+
+        <section class="report-section">
+            <h2>Generate Report</h2>
+            <button onclick="generateReport()">Generate</button>
+            <p id="report"></p>
+        </section>
+
+    </main>
+
+</div>
+
+<div id="notification" class="notification">Report Generated!</div>
+
+<script src="SM.js"></script>
+</body>
+</html>

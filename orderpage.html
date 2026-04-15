@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockMaster - Orders</title>
+<link rel="stylesheet" href="SMCSS.css">
+<link rel="stylesheet" href="OP.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2 class="logo">||| StockMaster</h2>
+        <nav>
+            <a href="index.html">Stock</a>
+            <a href="#">Suppliers</a>
+            <a href="orders.html">Orders</a>
+            <a href="#">Reports</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <h2>Order Items</h2>
+
+        <div id="ordersContainer" class="orders-container"></div>
+    </main>
+
+</div>
+
+<script>
+
+function renderOrders() {
+    const container = document.getElementById("ordersContainer");
+    container.innerHTML = "";
+
+    let items = JSON.parse(localStorage.getItem("inventory")) || [];
+
+    items.forEach(item => {
+        const isLow = item.stock <= item.limit;
+
+        const card = document.createElement("div");
+        card.className = `order-card ${isLow ? "low-stock" : "ok-stock"}`;
+
+        card.innerHTML = `
+            <h3>${item.name}</h3>
+            <p>Stock: ${item.stock}</p>
+            <p>Limit: ${item.limit}</p>
+            <p>Status: ${isLow ? "LOW - Reorder Needed" : "OK"}</p>
+            <button onclick="orderItem('${item.name}')">Order</button>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+renderOrders();
+
+renderTable();
+</script>
+
+</body>
+</html>

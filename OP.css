@@ -1,0 +1,30 @@
+.orders-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.order-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.order-card h3 {
+    margin: 0 0 10px 0;
+}
+
+.low-stock {
+    border-left: 6px solid red;
+}
+
+.ok-stock {
+    border-left: 6px solid green;
+}
+
+.order-card button {
+    margin-top: 10px;
+    width: 100%;
+}
